@@ -10,7 +10,9 @@ mysqli_stmt_execute($stmt);
 $j = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
 if (!$j) {
-    header('Location: Jadwal.php');
+    header('Location: Jadwal.php'); 
+
+    
     exit;
 }
 
