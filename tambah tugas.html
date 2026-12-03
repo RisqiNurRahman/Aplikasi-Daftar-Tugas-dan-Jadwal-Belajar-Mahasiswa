@@ -58,13 +58,13 @@
         <a class="nav-link" href="Dasboardd.html">Beranda</a>
       </li>
     <li class="nav-item">
-        <a class="nav-link" href="Matkul.html">Mata Kuliah</a>
+        <a class="nav-link" href="Matkul.php">Mata Kuliah</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="Tugas.html">Tugas</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Jadwal tugas.html">Jadwal</a>
+        <a class="nav-link" href="Jadwal.php">Jadwal</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="rekap.html">Rekap</a>
@@ -86,11 +86,10 @@
       <div class="row g-3">
         <h3 class="mb-3">Tambah Tugas</h3>
 
-        <!-- Baris 1: nama tugas dan mata kuliah -->
+        <!--  nama tugas dan mata kuliah -->
         <div class="col-md-6">
           <label for="namaTugas" class="form-label fw-semibold">Nama Tugas</label>
-          <input type="text" class="form-control" id="namaTugas" name="nama_tugas"
-                 placeholder="Masukkan nama tugas" required>
+          <input type="text" class="form-control" id="namaTugas" name="nama_tugas" placeholder="Masukkan nama tugas" required>
         </div>
 
         <div class="col-md-6">
@@ -102,20 +101,23 @@
           </select>
         </div>
 
-        <!-- Baris 2: deskripsi -->
+        <!--  deskripsi -->
         <div class="col-12">
           <label for="deskripsi" class="form-label fw-semibold">Deskripsi</label>
-          <textarea class="form-control" id="deskripsi" name="deskripsi" rows="6"
-                    placeholder="Masukkan deskripsi tugas..."></textarea>
+          <textarea class="form-control" id="deskripsi" name="deskripsi" rows="6" placeholder="Masukkan deskripsi tugas..."></textarea>
         </div>
 
-        <!-- Baris 3: deadline, prioritas, status -->
-        <div class="col-md-4">
+        <!-- deadline, prioritas, status -->
+        <div class="col-md-3">
+          <label for="tanggalTambah" class="form-label fw-semibold">Tanggal Diberikan</label>
+          <input type="date" class="form-control" id="tanggalTambah" name="tanggal_tambah" required>
+        </div>
+        <div class="col-md-3">
           <label for="deadline" class="form-label fw-semibold">Deadline</label>
           <input type="date" class="form-control" id="deadline" name="deadline" required>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-3">
           <label for="prioritas" class="form-label fw-semibold">Prioritas</label>
           <select class="form-select" id="prioritas" name="prioritas" required>
             <option value="" selected disabled>Pilih prioritas</option>
@@ -125,7 +127,7 @@
           </select>
         </div>
 
-        <div class="col-md-4">
+        <div class="col-md-3">
           <label for="status" class="form-label fw-semibold">Status</label>
           <select class="form-select" id="status" name="status" required>
             <option value="" selected disabled>Pilih status</option>
@@ -147,7 +149,6 @@
  
 
 
-  <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
