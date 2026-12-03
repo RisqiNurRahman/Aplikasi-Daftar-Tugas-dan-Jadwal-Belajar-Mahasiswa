@@ -69,7 +69,7 @@ padding: 20px 30px;
 <a class="nav-link" href="Tugas.html">Tugas</a>
 </li>
 <li class="nav-item">
-<a class="nav-link" href="Jadwal tugas.html">Jadwal</a>
+<a class="nav-link" href="Jadwal.html">Jadwal</a>
 </li>
 <li class="nav-item">
 <a class="nav-link" href="rekap.html">Rekap</a>
