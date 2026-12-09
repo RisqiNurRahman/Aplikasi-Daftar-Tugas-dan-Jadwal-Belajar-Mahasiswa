@@ -150,9 +150,7 @@ if (!$t) {
           <span class="text-secondary"><?= tgl($t['deadline']) ?></span>
           <span class="badge text-bg-<?= $warna_status[$t['status']] ?? 'secondary' ?> fs-6 fw-semibold px-3 py-2"><?= htmlspecialchars($t['status']) ?></span>
         </div>
-
         <hr class="my-4">
-
         <h6 class="fw-bold">Deskripsi</h6>
         <p class="text-secondary mb-3"><?= trim((string) $t['deskripsi']) === '' ? '-' : nl2br(htmlspecialchars($t['deskripsi'])) ?></p>
       </div>
