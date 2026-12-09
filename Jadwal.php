@@ -42,7 +42,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
     <ul class="nav flex-column">
       <li class="nav-item"><a class="nav-link" href="Dasboardd.html">Beranda</a></li>
       <li class="nav-item"><a class="nav-link" href="Matkul.php">Mata Kuliah</a></li>
-      <li class="nav-item"><a class="nav-link" href="Tugas.html">Tugas</a></li>
+      <li class="nav-item"><a class="nav-link" href="Tugas.php">Tugas</a></li>
       <li class="nav-item"><a class="nav-link active" href="Jadwal.php" aria-current="page">Jadwal</a></li>
       <li class="nav-item"><a class="nav-link" href="rekap.html">Rekap</a></li>
     </ul>

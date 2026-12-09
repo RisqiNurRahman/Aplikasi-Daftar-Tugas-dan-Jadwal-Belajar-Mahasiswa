@@ -1,3 +1,22 @@
+<?php
+include 'koneksi.php';
+
+$id = (int) ($_GET['id'] ?? 0);
+
+// Ambil data lama untuk ditampilkan di form
+$stmt = mysqli_prepare($koneksi, "SELECT id, nama_tugas, id_matkul, deskripsi, tanggal_diberikan, deadline, prioritas, status FROM tugas WHERE id = ?");
+mysqli_stmt_bind_param($stmt, 'i', $id);
+mysqli_stmt_execute($stmt);
+$t = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
+
+if (!$t) {
+    header('Location: Tugas.php');
+    exit;
+}
+
+// Pilihan mata kuliah diambil dari tabel mata_kuliah
+$daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, matkul FROM mata_kuliah ORDER BY matkul"), MYSQLI_ASSOC);
+?>
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -61,7 +80,7 @@
         <a class="nav-link" href="Matkul.php">Mata Kuliah</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Tugas.html">Tugas</a>
+        <a class="nav-link" href="Tugas.php">Tugas</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="Jadwal.php">Jadwal</a>
@@ -81,71 +100,71 @@
     </div>
   </nav>
 
-    <main class="konten">
-    <form action="#" method="post">
+  <main class="konten">
+    <form action="proses_edit_tugas.php" method="post">
+      <input type="hidden" name="id" value="<?= (int) $t['id'] ?>">
+
       <div class="row g-3">
         <h3 class="mb-3">Edit Tugas</h3>
 
         <div class="col-md-6">
           <label for="namaTugas" class="form-label fw-semibold">Nama Tugas</label>
-          <input type="text" class="form-control" id="namaTugas" name="nama_tugas" placeholder="Masukkan nama tugas" required>
+          <input type="text" class="form-control" id="namaTugas" name="nama_tugas" maxlength="100" placeholder="Masukkan nama tugas" value="<?= htmlspecialchars($t['nama_tugas']) ?>" required>
         </div>
 
         <div class="col-md-6">
           <label for="mataKuliah" class="form-label fw-semibold">Mata Kuliah</label>
-          <select class="form-select" id="mataKuliah" name="mata_kuliah" required>
-            <option value="" selected disabled>Masukkan Mata Kuliah</option>
-            <option value="1">Daspro</option>
-            <option value="2">Pemrograman Python</option>
+          <select class="form-select" id="mataKuliah" name="id_matkul" required>
+            <option value="" disabled>Masukkan Mata Kuliah</option>
+            <?php foreach ($daftar_matkul as $mk): ?>
+              <option value="<?= (int) $mk['id'] ?>"<?= (int) $t['id_matkul'] === (int) $mk['id'] ? ' selected' : '' ?>><?= htmlspecialchars($mk['matkul']) ?></option>
+            <?php endforeach; ?>
           </select>
         </div>
 
         <div class="col-12">
           <label for="deskripsi" class="form-label fw-semibold">Deskripsi</label>
-          <textarea class="form-control" id="deskripsi" name="deskripsi" rows="6" placeholder="Masukkan deskripsi tugas..."></textarea>
+          <textarea class="form-control" id="deskripsi" name="deskripsi" rows="6" placeholder="Masukkan deskripsi tugas..."><?= htmlspecialchars($t['deskripsi'] ?? '') ?></textarea>
         </div>
 
- 
         <div class="col-md-3">
           <label for="tanggalTambah" class="form-label fw-semibold">Tanggal Diberikan</label>
-          <input type="date" class="form-control" id="tanggalTambah" name="tanggal_tambah" required>
+          <input type="date" class="form-control" id="tanggalTambah" name="tanggal_diberikan" value="<?= htmlspecialchars($t['tanggal_diberikan']) ?>" required>
         </div>
         <div class="col-md-3">
           <label for="deadline" class="form-label fw-semibold">Deadline</label>
-          <input type="date" class="form-control" id="deadline" name="deadline" required>
+          <input type="date" class="form-control" id="deadline" name="deadline" value="<?= htmlspecialchars($t['deadline']) ?>" required>
         </div>
 
         <div class="col-md-3">
           <label for="prioritas" class="form-label fw-semibold">Prioritas</label>
           <select class="form-select" id="prioritas" name="prioritas" required>
-            <option value="" selected disabled>Pilih prioritas</option>
-            <option value="Tinggi">Tinggi</option>
-            <option value="Sedang">Sedang</option>
-            <option value="Rendah">Rendah</option>
+            <option value="" disabled>Pilih prioritas</option>
+            <?php foreach (['Tinggi', 'Sedang', 'Rendah'] as $p): ?>
+              <option value="<?= $p ?>"<?= $t['prioritas'] === $p ? ' selected' : '' ?>><?= $p ?></option>
+            <?php endforeach; ?>
           </select>
         </div>
 
         <div class="col-md-3">
           <label for="status" class="form-label fw-semibold">Status</label>
           <select class="form-select" id="status" name="status" required>
-            <option value="" selected disabled>Pilih status</option>
-            <option value="Belum Selesai">Belum Selesai</option>
-            <option value="Selesai">Selesai</option>
+            <option value="" disabled>Pilih status</option>
+            <?php foreach (['Belum dikerjakan', 'Sedang dikerjakan', 'Selesai'] as $s): ?>
+              <option value="<?= $s ?>"<?= $t['status'] === $s ? ' selected' : '' ?>><?= $s ?></option>
+            <?php endforeach; ?>
           </select>
         </div>
 
         <!-- Tombol -->
         <div class="col-12 d-flex justify-content-end gap-4 mt-4">
-          <a href="Tugas.html" class="btn btn btn-secondary px-4">Batal</a>
+          <a href="Tugas.php" class="btn btn-secondary px-4">Batal</a>
           <button type="submit" class="btn btn-primary px-4">Simpan</button>
         </div>
 
       </div>
     </form>
-  </div>
-</div>
- 
-
+  </main>
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>

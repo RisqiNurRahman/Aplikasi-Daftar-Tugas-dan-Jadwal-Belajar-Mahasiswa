@@ -76,7 +76,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
         <a class="nav-link active" href="Matkul.php" aria-current="page">Mata Kuliah</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Tugas.html">Tugas</a>
+        <a class="nav-link" href="Tugas.php">Tugas</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="Jadwal.html">Jadwal</a>

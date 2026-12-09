@@ -1,0 +1,165 @@
+<?php
+include 'koneksi.php';
+
+$t = []; // form kosong
+
+// Pilihan mata kuliah diambil dari tabel mata_kuliah
+$daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, matkul FROM mata_kuliah ORDER BY matkul"), MYSQLI_ASSOC);
+?>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>TugasKu</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <style>
+    * {
+      --sidebar-width: 150px;
+      --warna-utama: #0066CC;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--warna-utama);
+    }
+
+    .sidebar .nav-link {
+      color: #fff;
+      text-align: center;
+      border-radius: 0;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .navbar-atas {
+      margin-left: var(--sidebar-width);
+      background: #dbeef8;
+      border-bottom: 1px solid var(--warna-utama);
+    }
+
+    .konten {
+      margin-left: var(--sidebar-width);
+      padding: 20px 30px;
+    }
+
+    .modal-hapus {
+      border: 2px solid #000;
+      border-radius: 30px;
+    }
+
+    
+  </style>
+</head>
+<body>
+
+  <aside class="sidebar d-flex flex-column text-center">
+    <h4 class="text-white py-4 mb-4">TugasKu</h4>
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link" href="Dasboardd.html">Beranda</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="Matkul.php">Mata Kuliah</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active" href="Tugas.php" aria-current="page">Tugas</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="Jadwal.php">Jadwal</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link" href="rekap.html">Rekap</a>
+      </li>
+    </ul>
+  </aside>
+
+  <nav class="navbar navbar-atas py-1">
+    <div class="container-fluid justify-content-end">
+      <span class="navbar-text small text-dark">
+        <i class="bi bi-person-circle me-1"></i>Mahasiswa
+      </span>
+    </div>
+  </nav>
+
+  <main class="konten">
+    <div class="container-fluid px-0">
+      <h3 class="mb-4">Tambah Tugas</h3>
+
+      <form action="proses_tambah_tugas.php" method="POST">
+        <div class="row g-3 mb-3">
+          <div class="col-md-6">
+            <label for="namaTugas" class="form-label">Nama Tugas</label>
+            <input type="text" class="form-control" id="namaTugas" name="nama_tugas" maxlength="100" placeholder="Masukkan nama tugas" value="<?= htmlspecialchars($t['nama_tugas'] ?? '') ?>" required>
+          </div>
+
+          <div class="col-md-6">
+            <label for="idMatkul" class="form-label">Mata Kuliah</label>
+            <select class="form-select" id="idMatkul" name="id_matkul" required>
+              <option value="">Masukkan Mata Kuliah</option>
+              <?php foreach ($daftar_matkul as $mk): ?>
+                <option value="<?= (int) $mk['id'] ?>"<?= (int) ($t['id_matkul'] ?? 0) === (int) $mk['id'] ? ' selected' : '' ?>><?= htmlspecialchars($mk['matkul']) ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="deskripsi" class="form-label">Deskripsi</label>
+          <textarea class="form-control" id="deskripsi" name="deskripsi" rows="6" placeholder="Masukkan deskripsi tugas..."><?= htmlspecialchars($t['deskripsi'] ?? '') ?></textarea>
+        </div>
+
+        <div class="row g-3 mb-4">
+          <div class="col-md-6 col-lg-3">
+            <label for="tanggalDiberikan" class="form-label">Tanggal Diberikan</label>
+            <input type="date" class="form-control" id="tanggalDiberikan" name="tanggal_diberikan" value="<?= htmlspecialchars($t['tanggal_diberikan'] ?? '') ?>" required>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <label for="deadline" class="form-label">Deadline</label>
+            <input type="date" class="form-control" id="deadline" name="deadline" value="<?= htmlspecialchars($t['deadline'] ?? '') ?>" required>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <label for="prioritas" class="form-label">Prioritas</label>
+            <select class="form-select" id="prioritas" name="prioritas" required>
+              <option value="">Pilih prioritas</option>
+              <?php foreach (['Tinggi', 'Sedang', 'Rendah'] as $p): ?>
+                <option value="<?= $p ?>"<?= ($t['prioritas'] ?? '') === $p ? ' selected' : '' ?>><?= $p ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <label for="status" class="form-label">Status</label>
+            <select class="form-select" id="status" name="status" required>
+              <option value="">Pilih status</option>
+              <?php foreach (['Belum dikerjakan', 'Sedang dikerjakan', 'Selesai'] as $s): ?>
+                <option value="<?= $s ?>"<?= ($t['status'] ?? '') === $s ? ' selected' : '' ?>><?= $s ?></option>
+              <?php endforeach; ?>
+            </select>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-end gap-3">
+          <a href="Tugas.php" class="btn btn-secondary px-4">Batal</a>
+          <button type="submit" class="btn btn-primary px-4">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
