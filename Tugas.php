@@ -95,7 +95,7 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi,
         <a class="nav-link" href="Jadwal.php">Jadwal</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="rekap.html">Rekap</a>
+        <a class="nav-link" href="rekap.php">Rekap</a>
       </li>
     </ul>
   </aside>

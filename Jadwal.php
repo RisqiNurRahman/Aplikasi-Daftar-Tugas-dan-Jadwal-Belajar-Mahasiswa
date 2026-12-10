@@ -44,7 +44,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
       <li class="nav-item"><a class="nav-link" href="Matkul.php">Mata Kuliah</a></li>
       <li class="nav-item"><a class="nav-link" href="Tugas.php">Tugas</a></li>
       <li class="nav-item"><a class="nav-link active" href="Jadwal.php" aria-current="page">Jadwal</a></li>
-      <li class="nav-item"><a class="nav-link" href="rekap.html">Rekap</a></li>
+      <li class="nav-item"><a class="nav-link" href="rekap.php">Rekap</a></li>
     </ul>
   </aside>
 

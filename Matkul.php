@@ -82,7 +82,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
         <a class="nav-link" href="Jadwal.html">Jadwal</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="rekap.html">Rekap</a>
+        <a class="nav-link" href="rekap.php">Rekap</a>
       </li>
     </ul>
   </aside>
