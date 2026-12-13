@@ -70,7 +70,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
     <h4 class="text-white py-4 mb-4">TugasKu</h4>
     <ul class="nav flex-column">
       <li class="nav-item">
-        <a class="nav-link" href="Dasboardd.html">Beranda</a>
+        <a class="nav-link" href="Dashboard.php">Beranda</a>
       </li>
       <li class="nav-item">
         <a class="nav-link active" href="Matkul.php" aria-current="page">Mata Kuliah</a>
@@ -79,7 +79,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
         <a class="nav-link" href="Tugas.php">Tugas</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Jadwal.html">Jadwal</a>
+        <a class="nav-link" href="Jadwal.php">Jadwal</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="rekap.php">Rekap</a>

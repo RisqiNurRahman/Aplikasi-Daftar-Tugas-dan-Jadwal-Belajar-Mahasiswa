@@ -68,7 +68,7 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, matkul FROM
     <h4 class="text-white py-4 mb-4">TugasKu</h4>
     <ul class="nav flex-column">
       <li class="nav-item">
-        <a class="nav-link" href="Dasboardd.html">Beranda</a>
+        <a class="nav-link" href="Dashboard.php">Beranda</a>
       </li>
       <li class="nav-item">
         <a class="nav-link" href="Matkul.php">Mata Kuliah</a>
@@ -80,7 +80,7 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, matkul FROM
         <a class="nav-link" href="Jadwal.php">Jadwal</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="rekap.html">Rekap</a>
+        <a class="nav-link" href="rekap.php">Rekap</a>
       </li>
     </ul>
   </aside>

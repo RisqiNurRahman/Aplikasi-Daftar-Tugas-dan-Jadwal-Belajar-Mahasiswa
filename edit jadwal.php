@@ -42,11 +42,11 @@ $matkul = mysqli_query($koneksi, "SELECT id, matkul FROM mata_kuliah ORDER BY ma
   <aside class="sidebar d-flex flex-column text-center">
     <h4 class="text-white py-4 mb-4">TugasKu</h4>
     <ul class="nav flex-column">
-      <li class="nav-item"><a class="nav-link" href="Dasboardd.html">Beranda</a></li>
+      <li class="nav-item"><a class="nav-link" href="Dashboard.php">Beranda</a></li>
       <li class="nav-item"><a class="nav-link" href="Matkul.php">Mata Kuliah</a></li>
       <li class="nav-item"><a class="nav-link" href="Tugas.php">Tugas</a></li>
       <li class="nav-item"><a class="nav-link active" href="Jadwal.php">Jadwal</a></li>
-      <li class="nav-item"><a class="nav-link" href="rekap.html">Rekap</a></li>
+      <li class="nav-item"><a class="nav-link" href="rekap.php">Rekap</a></li>
     </ul>
   </aside>
 
