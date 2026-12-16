@@ -94,7 +94,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
                 <td><?= nl2br(htmlspecialchars($j["topik"] ?? "")) ?></td>
                 <td>
                   <div class="d-flex justify-content-center gap-2">
-                    <a href="edit_jadwal.php?id=<?= (int) $j["id"] ?>" class="btn btn-secondary">Edit</a>
+                    <a href="edit jadwal.php?id=<?= (int) $j["id"] ?>" class="btn btn-secondary">Edit</a>
                     <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalHapus" data-id="<?= (int) $j["id"] ?>">Hapus</button>
                   </div>
                 </td>
