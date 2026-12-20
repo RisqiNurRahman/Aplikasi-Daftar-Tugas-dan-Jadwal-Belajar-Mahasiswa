@@ -102,11 +102,6 @@ if (!$m) {
         <form id="formEdit" action="proses_edit_matkul.php" method="POST">
           <input type="hidden" name="id" value="<?= (int) $m['id'] ?>">
 
-          <div class="mb-4">
-            <label for="kode" class="form-label">Kode</label>
-            <input type="text" class="form-control" id="kode" name="kode" maxlength="20" value="<?= htmlspecialchars($m['kode']) ?>" required>
-          </div>
-
           <div class="mb-3">
             <label for="namaMatkul" class="form-label">Nama Mata Kuliah</label>
             <input type="text" class="form-control" id="namaMatkul" name="nama_matkul" maxlength="100" value="<?= htmlspecialchars($m['matkul']) ?>" required>

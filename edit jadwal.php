@@ -4,15 +4,13 @@ include 'koneksi.php';
 $id = (int) ($_GET['id'] ?? 0);
 
 // Ambil data lama untuk ditampilkan di form
-$stmt = mysqli_prepare($koneksi, "SELECT id, hari, jam_mulai, jam_selesai, id_matkul, topik FROM jadwal WHERE id = ?");
+$stmt = mysqli_prepare($koneksi, "SELECT id, hari, tanggal, jam_mulai, jam_selesai, id_matkul, topik FROM jadwal WHERE id = ?");
 mysqli_stmt_bind_param($stmt, 'i', $id);
 mysqli_stmt_execute($stmt);
 $j = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
 if (!$j) {
-    header('Location: Jadwal.php'); 
-
-    
+    header('Location: Jadwal.php');
     exit;
 }
 
@@ -65,7 +63,7 @@ $matkul = mysqli_query($koneksi, "SELECT id, matkul FROM mata_kuliah ORDER BY ma
       <div class="row g-4">
         <h3 class="mb-2">Edit Jadwal</h3>
 
-        <div class="col-md-6">
+        <div class="col-md-4">
           <label for="hari" class="form-label fw-semibold fs-5">Hari</label>
           <select class="form-select" id="hari" name="hari" required>
             <option value="" disabled>Pilih Hari</option>
@@ -75,7 +73,13 @@ $matkul = mysqli_query($koneksi, "SELECT id, matkul FROM mata_kuliah ORDER BY ma
           </select>
         </div>
 
-        <div class="col-md-6">
+        <div class="col-md-4">
+          <label for="tanggal" class="form-label fw-semibold fs-5">Tanggal</label>
+          <input type="date" class="form-control" id="tanggal" name="tanggal"
+                 value="<?= htmlspecialchars($j['tanggal'] ?? '') ?>" required>
+        </div>
+
+        <div class="col-md-4">
           <label for="mulai" class="form-label fw-semibold fs-5">Jam</label>
           <div class="input-group">
             <input type="time" class="form-control" id="mulai" name="mulai" value="<?= substr($j['jam_mulai'], 0, 5) ?>" aria-label="Jam mulai" required>

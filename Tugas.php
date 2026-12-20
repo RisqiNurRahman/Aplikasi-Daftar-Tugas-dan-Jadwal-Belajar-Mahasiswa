@@ -11,11 +11,11 @@ function tgl($d) {
 $warna_prioritas = ["Tinggi" => "danger", "Sedang" => "warning", "Rendah" => "success"];
 $warna_status = ["Belum dikerjakan" => "warning", "Sedang dikerjakan" => "primary", "Selesai" => "success"];
 
-// Daftar tugas beserta nama mata kuliahnya
+// Daftar tugas beserta nama mata kuliahnya (yang Selesai ditaruh paling bawah)
 $data = mysqli_fetch_all(mysqli_query($koneksi,
     "SELECT t.id, t.nama_tugas, t.id_matkul, t.deadline, t.prioritas, t.status, m.matkul
      FROM tugas t LEFT JOIN mata_kuliah m ON m.id = t.id_matkul
-     ORDER BY t.deadline ASC"), MYSQLI_ASSOC);
+     ORDER BY (t.status = 'Selesai') ASC, t.deadline ASC"), MYSQLI_ASSOC);
 
 // Pilihan filter mata kuliah diambil dari tabel mata_kuliah (otomatis ikut bertambah)
 $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi,

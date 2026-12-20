@@ -49,7 +49,7 @@ $matkul = mysqli_query($koneksi, "SELECT id, matkul FROM mata_kuliah ORDER BY ma
       <div class="row g-4">
         <h3 class="mb-2">Tambah Jadwal Mata Kuliah</h3>
 
-        <div class="col-md-6">
+        <div class="col-md-4">
           <label for="hari" class="form-label fw-semibold fs-5">Hari</label>
           <select class="form-select" id="hari" name="hari" required>
             <option value="" selected disabled>Pilih Hari</option>
@@ -59,7 +59,12 @@ $matkul = mysqli_query($koneksi, "SELECT id, matkul FROM mata_kuliah ORDER BY ma
           </select>
         </div>
 
-        <div class="col-md-6">
+        <div class="col-md-4">
+          <label for="tanggal" class="form-label fw-semibold fs-5">Tanggal</label>
+          <input type="date" class="form-control" id="tanggal" name="tanggal" required>
+        </div>
+
+        <div class="col-md-4">
           <label for="mulai" class="form-label fw-semibold fs-5">Jam</label>
           <div class="input-group">
             <input type="time" class="form-control" id="mulai" name="mulai" aria-label="Jam mulai" required>

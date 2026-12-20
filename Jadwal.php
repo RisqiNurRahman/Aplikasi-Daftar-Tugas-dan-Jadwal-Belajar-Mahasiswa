@@ -6,11 +6,11 @@ $cari = trim($_GET["cari"] ?? "");
 $kata = "%" . addcslashes($cari, "%_\\") . "%";
 
 // JOIN dipakai untuk mengambil nama matkul berdasarkan id_matkul
-$stmt = mysqli_prepare($koneksi, "SELECT j.id, j.hari, j.jam_mulai, j.jam_selesai, j.topik, m.matkul AS nama_matkul
+$stmt = mysqli_prepare($koneksi, "SELECT j.id, j.hari, j.tanggal, j.jam_mulai, j.jam_selesai, j.topik, m.matkul AS nama_matkul
     FROM jadwal j
     LEFT JOIN mata_kuliah m ON m.id = j.id_matkul
     WHERE COALESCE(m.matkul, '') LIKE ? OR COALESCE(j.topik, '') LIKE ?
-    ORDER BY j.hari, j.jam_mulai");
+    ORDER BY j.tanggal, j.jam_mulai");
 mysqli_stmt_bind_param($stmt, "ss", $kata, $kata);
 mysqli_stmt_execute($stmt);
 $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
@@ -74,6 +74,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
         <thead>
           <tr>
             <th>Hari</th>
+            <th>Tanggal</th>
             <th>Jam</th>
             <th>Matkul</th>
             <th>Topik</th>
@@ -83,12 +84,13 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
         <tbody>
           <?php if (count($data) === 0): ?>
             <tr>
-              <td colspan="5">Belum ada data jadwal.</td>
+              <td colspan="6">Belum ada data jadwal.</td>
             </tr>
           <?php else: ?>
             <?php foreach ($data as $j): ?>
               <tr>
                 <td><?= htmlspecialchars($j["hari"]) ?></td>
+                <td><?= $j["tanggal"] ? date("d/m/Y", strtotime($j["tanggal"])) : "-" ?></td>
                 <td><?= substr($j["jam_mulai"], 0, 5) ?> - <?= substr($j["jam_selesai"], 0, 5) ?></td>
                 <td><?= htmlspecialchars($j["nama_matkul"] ?? "-") ?></td>
                 <td><?= nl2br(htmlspecialchars($j["topik"] ?? "")) ?></td>
