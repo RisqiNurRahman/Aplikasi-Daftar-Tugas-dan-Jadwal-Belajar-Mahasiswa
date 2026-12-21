@@ -22,7 +22,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 
   <style>
     :root {
-      --sidebar-width: 150px;
+      --sidebar-width: 155px;
       --warna-utama: #0066CC;
     }
 
@@ -70,19 +70,24 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
     <h4 class="text-white py-4 mb-4">TugasKu</h4>
     <ul class="nav flex-column">
       <li class="nav-item">
-        <a class="nav-link" href="Dashboard.php">Beranda</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Dashboard.php" aria-current="page">
+          <i class ="bi bi-house-door-fill"></i>Beranda</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link active" href="Matkul.php" aria-current="page">Mata Kuliah</a>
+        <a class="nav-link active text-start px-3 d-flex align-items-center gap-2" href="Matkul.php">
+          <i class="bi bi-book"></i>Mata Kuliah</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Tugas.php">Tugas</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Tugas.php">
+          <i class="bi bi-check2-square"></i>Tugas</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Jadwal.php">Jadwal</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Jadwal.php">
+          <i class="bi bi-calendar3"></i>Jadwal</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="rekap.php">Rekap</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="rekap.php">
+          <i class="bi bi-bar-chart-line"></i>Rekap</a>
       </li>
     </ul>
   </aside>
@@ -109,41 +114,41 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
       </button>
     </form>
 
-    <div class="container-fluid my-4 px-5">
-      <table class="table table-bordered border-dark text-center align-middle">
-        <thead>
-          <tr>
-            <th>No</th>
-            <th>Kode</th>
-            <th>Matkul</th>
-            <th>Dosen</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody>
-          <?php if (count($data) === 0): ?>
-            <tr>
-              <td colspan="5">Belum ada data mata kuliah.</td>
+<div class="container-fluid my-4 px-6">
+      <div class="card rounded-3 border overflow-hidden">
+        <table class="table text-center align-middle mb-0">
+          <thead style="--bs-table-bg: #f1f4f9; --bs-table-color: #212529;">
+              <th>No</th>
+              <th>Kode</th>
+              <th>Matkul</th>
+              <th>Dosen</th>
+              <th>Aksi</th>
             </tr>
-          <?php else: ?>
-            <?php $no = 1; foreach ($data as $m): ?>
+          </thead>
+          <tbody>
+            <?php if (count($data) === 0): ?>
               <tr>
-                <td><?= $no++ ?></td>
-                <td><?= htmlspecialchars($m["kode"]) ?></td>
-                <td><?= htmlspecialchars($m["nama_matkul"]) ?></td>
-                <td><?= htmlspecialchars($m["nama_dosen"]) ?></td>
-                <td>
-                  <div class="d-flex justify-content-center gap-2">
-                    <a href="edit_matkul.php?id=<?= (int) $m["id"] ?>" class="btn btn-secondary">Edit</a>
-                    <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalHapus" data-id="<?= (int) $m["id"] ?>">Hapus</button>
-                  </div>
-                </td>
+                <td colspan="5">Belum ada data mata kuliah.</td>
               </tr>
-            <?php endforeach; ?>
-          <?php endif; ?>
-        </tbody>
-      </table>
-    </div>
+            <?php else: ?>
+              <?php $no = 1; foreach ($data as $m): ?>
+                <tr>
+                  <td class="py-3"><?= $no++ ?></td>
+                  <td class="py-3"><?= htmlspecialchars($m["kode"]) ?></td>
+                  <td class="py-3"><?= htmlspecialchars($m["nama_matkul"]) ?></td>
+                  <td class="py-3"><?= htmlspecialchars($m["nama_dosen"]) ?></td>
+                  <td class="py-3">
+                    <div class="d-flex justify-content-center gap-2">
+                      <a href="edit_matkul.php?id=<?= (int) $m["id"] ?>" class="btn btn-secondary">Edit</a>
+                      <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalHapus" data-id="<?= (int) $m["id"] ?>">Hapus</button>
+                    </div>
+                  </td>
+                </tr>
+              <?php endforeach; ?>
+            <?php endif; ?>
+          </tbody>
+        </table>
+      </div>
   </main>
 
   <div class="modal fade" id="modalHapus" tabindex="-1" aria-labelledby="judulHapus" aria-hidden="true">

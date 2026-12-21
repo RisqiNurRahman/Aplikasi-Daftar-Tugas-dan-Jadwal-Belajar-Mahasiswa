@@ -26,13 +26,47 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
   <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <style>
-    :root { --sidebar-width: 150px; --warna-utama: #0066CC; }
-    .sidebar { position: fixed; top: 0; left: 0; width: var(--sidebar-width); height: 100vh; background: var(--warna-utama); }
-    .sidebar .nav-link { color: #fff; text-align: center; border-radius: 0; }
-    .sidebar .nav-link:hover, .sidebar .nav-link.active { background: rgba(255, 255, 255, 0.25); color: #fff; }
-    .navbar-atas { margin-left: var(--sidebar-width); background: #dbeef8; border-bottom: 1px solid var(--warna-utama); }
-    .konten { margin-left: var(--sidebar-width); padding: 20px 30px; }
-    .modal-hapus { border: 2px solid #000; border-radius: 30px; }
+    :root {
+      --sidebar-width: 155px;
+      --warna-utama: #0066CC;
+    }
+
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background: var(--warna-utama);
+    }
+
+    .sidebar .nav-link {
+      color: #fff;
+      border-radius: 0;
+      padding: 0.5rem 1rem;
+    }
+
+    .sidebar .nav-link:hover,
+    .sidebar .nav-link.active {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .navbar-atas {
+      margin-left: var(--sidebar-width);
+      background: #dbeef8;
+      border-bottom: 1px solid var(--warna-utama);
+    }
+
+    .konten {
+      margin-left: var(--sidebar-width);
+      padding: 20px 30px;
+    }
+
+    .modal-hapus {
+      border: 2px solid #000;
+      border-radius: 30px;
+    }
   </style>
 </head>
 <body>
@@ -40,11 +74,26 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
   <aside class="sidebar d-flex flex-column text-center">
     <h4 class="text-white py-4 mb-4">TugasKu</h4>
     <ul class="nav flex-column">
-      <li class="nav-item"><a class="nav-link" href="Dashboard.php">Beranda</a></li>
-      <li class="nav-item"><a class="nav-link" href="Matkul.php">Mata Kuliah</a></li>
-      <li class="nav-item"><a class="nav-link" href="Tugas.php">Tugas</a></li>
-      <li class="nav-item"><a class="nav-link active" href="Jadwal.php" aria-current="page">Jadwal</a></li>
-      <li class="nav-item"><a class="nav-link" href="rekap.php">Rekap</a></li>
+      <li class="nav-item">
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Dashboard.php" aria-current="page">
+          <i class ="bi bi-house-door-fill"></i>Beranda</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Matkul.php">
+          <i class="bi bi-book"></i>Mata Kuliah</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Tugas.php">
+          <i class="bi bi-check2-square"></i>Tugas</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link active text-start px-3 d-flex align-items-center gap-2" href="Jadwal.php">
+          <i class="bi bi-calendar3"></i>Jadwal</a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="rekap.php">
+          <i class="bi bi-bar-chart-line"></i>Rekap</a>
+      </li>
     </ul>
   </aside>
 
@@ -69,9 +118,10 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
       </button>
     </form>
 
-    <div class="container-fluid my-4 px-5">
-      <table class="table table-bordered border-dark text-center align-middle">
-        <thead>
+<div class="container-fluid my-4 px-6">
+      <div class="card rounded-3 border overflow-hidden">
+        <table class="table text-center align-middle mb-0">
+          <thead style="--bs-table-bg: #f1f4f9; --bs-table-color: #212529;">
           <tr>
             <th>Hari</th>
             <th>Tanggal</th>
@@ -89,12 +139,12 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
           <?php else: ?>
             <?php foreach ($data as $j): ?>
               <tr>
-                <td><?= htmlspecialchars($j["hari"]) ?></td>
-                <td><?= $j["tanggal"] ? date("d/m/Y", strtotime($j["tanggal"])) : "-" ?></td>
-                <td><?= substr($j["jam_mulai"], 0, 5) ?> - <?= substr($j["jam_selesai"], 0, 5) ?></td>
-                <td><?= htmlspecialchars($j["nama_matkul"] ?? "-") ?></td>
-                <td><?= nl2br(htmlspecialchars($j["topik"] ?? "")) ?></td>
-                <td>
+                <td class="py-3"><?= htmlspecialchars($j["hari"]) ?></td>
+                <td class="py-3"><?= $j["tanggal"] ? date("d/m/Y", strtotime($j["tanggal"])) : "-" ?></td>
+                <td class="py-3"><?= substr($j["jam_mulai"], 0, 5) ?> - <?= substr($j["jam_selesai"], 0, 5) ?></td>
+                <td class="py-3"><?= htmlspecialchars($j["nama_matkul"] ?? "-") ?></td>
+                <td class="py-3"><?= nl2br(htmlspecialchars($j["topik"] ?? "")) ?></td>
+                <td class="py-3">
                   <div class="d-flex justify-content-center gap-2">
                     <a href="edit jadwal.php?id=<?= (int) $j["id"] ?>" class="btn btn-secondary">Edit</a>
                     <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#modalHapus" data-id="<?= (int) $j["id"] ?>">Hapus</button>

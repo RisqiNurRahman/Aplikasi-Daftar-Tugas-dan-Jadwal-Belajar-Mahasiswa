@@ -52,7 +52,7 @@ $jadwal_hari_ini = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC)
 
   <style>
     * {
-      --sidebar-width: 150px;
+      --sidebar-width: 155px;
       --warna-utama: #0066CC;
     }
   
@@ -82,7 +82,6 @@ $jadwal_hari_ini = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC)
       border-bottom: 1px solid var(--warna-utama);
     }
 
-
     .konten {
       margin-left: var(--sidebar-width);
       padding: 20px 30px;
@@ -97,19 +96,24 @@ $jadwal_hari_ini = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC)
     <h4 class="text-white py-4 mb-4">TugasKu</h4>
     <ul class="nav flex-column">
       <li class="nav-item">
-        <a class="nav-link active" href="Dashboard.php" aria-current="page">Beranda</a>
+        <a class="nav-link active text-start px-3 d-flex align-items-center gap-2" href="Dashboard.php" aria-current="page">
+          <i class ="bi bi-house-door-fill"></i>Beranda</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Matkul.php">Mata Kuliah</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Matkul.php">
+          <i class="bi bi-book"></i>Mata Kuliah</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Tugas.php">Tugas</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Tugas.php">
+          <i class="bi bi-check2-square"></i>Tugas</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Jadwal.php">Jadwal</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Jadwal.php">
+          <i class="bi bi-calendar3"></i>Jadwal</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="rekap.php">Rekap</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="rekap.php">
+          <i class="bi bi-bar-chart-line"></i>Rekap</a>
       </li>
     </ul>
   </aside>
@@ -129,84 +133,100 @@ $jadwal_hari_ini = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC)
   
 
 <section>
-  <div class="container-fluid my-5 px-5">
+ <div class="container-fluid my-5 px-5">
       <div class="row g-5 mb-4">
         <div class="col-md-4">
-          <div class="card text-center rounded-4 border-secondary shadow-sm" style="min-height: 250px;">
-            <div class="card-body d-flex flex-column justify-content-center align-items-center">
-              <h2 class="display-4 mb-2"><?= (int) $ringkas["total"] ?></h2>
-                <p class="mb-0 fs-5">Total Tugas</p>
-            </div>
-          </div>      
-        </div>
-        <div class="col-md-4">
-          <div class="card text-center rounded-4 border-secondary shadow-sm" style="min-height: 250px;">
-            <div class="card-body d-flex flex-column justify-content-center align-items-center">
-              <h2 class="display-4 mb-2"><?= (int) $ringkas["belum"] ?></h2>
-                <p class="mb-0">Belum Selesai</p>
+          <!-- ===== DIUBAH: kotak Total Tugas (class card, ikon baru, h2 dan p) ===== -->
+          <div class="card rounded-4 border shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3 p-4">
+              <div class="rounded-3 bg-primary-subtle text-primary-emphasis d-flex align-items-center justify-content-center fs-4 flex-shrink-0" style="width: 52px; height: 52px;">
+                <i class="bi bi-journal-text"></i>
+              </div>
+              <div>
+                <h2 class="fs-2 fw-bold lh-1 mb-1"><?= (int) $ringkas["total"] ?></h2>
+                <p class="mb-0 text-secondary">Total Tugas</p>
+              </div>
             </div>
           </div>
-        </div>       
+        </div>
         <div class="col-md-4">
-          <div class="card text-center rounded-4 border-secondary shadow-sm" style="min-height: 250px;">
-            <div class="card-body d-flex flex-column justify-content-center align-items-center">
-              <h2 class="display-4 mb-2"><?= (int) $ringkas["selesai"] ?></h2>
-                <p class="mb-0">Selesai</p>
+          <div class="card rounded-4 border shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3 p-4">
+              <div class="rounded-3 bg-warning-subtle text-warning-emphasis d-flex align-items-center justify-content-center fs-4 flex-shrink-0" style="width: 52px; height: 52px;">
+                <i class="bi bi-clock-history"></i>
+              </div>
+              <div>
+                <h2 class="fs-2 fw-bold lh-1 mb-1"><?= (int) $ringkas["belum"] ?></h2>
+                <p class="mb-0 text-secondary">Belum Selesai</p>
+              </div>
             </div>
-          </div>      
+          </div>
+        </div>
+        <div class="col-md-4">
+          <div class="card rounded-4 border shadow-sm h-100">
+            <div class="card-body d-flex align-items-center gap-3 p-4">
+              <div class="rounded-3 bg-success-subtle text-success-emphasis d-flex align-items-center justify-content-center fs-4 flex-shrink-0" style="width: 52px; height: 52px;">
+                <i class="bi bi-check-circle"></i>
+              </div>
+              <div>
+                <h2 class="fs-2 fw-bold lh-1 mb-1"><?= (int) $ringkas["selesai"] ?></h2>
+                <p class="mb-0 text-secondary">Selesai</p>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
   </div>
-  <div class="row g-5">
-    <div class="col-md-6">
-      <div class="card text-center rounded-4 border-secondary shadow-sm h-100 overflow-hidden" style="min-height: 250px;">
-          <div class="card-header border-secondary shadow-sm bg-white fs-5">Tugas Terdekat</div>
-            <div class="card-body p-0">
-              <?php if (count($tugas_terdekat) === 0): ?>
-                <div class="text-secondary py-5">Tidak ada tugas yang belum selesai.</div>
-              <?php else: ?>
-                <ul class="list-group list-group-flush text-start">
-                  <?php foreach ($tugas_terdekat as $t): ?>
-                    <li class="list-group-item d-flex justify-content-between align-items-center gap-3 px-4 py-3">
-                      <div>
-                        <a href="detail_tugas.php?id=<?= (int) $t["id"] ?>" class="fw-semibold text-dark text-decoration-none"><?= htmlspecialchars($t["nama_tugas"]) ?></a>
-                        <div class="small text-secondary">
-                          <?= htmlspecialchars($t["matkul"] ?? "-") ?> &middot; <i class="bi bi-calendar-event"></i> <?= tgl($t["deadline"]) ?>
-                        </div>
-                      </div>
-                      <span class="badge text-bg-<?= $warna_prioritas[$t["prioritas"]] ?? "secondary" ?>"><?= htmlspecialchars($t["prioritas"]) ?></span>
-                    </li>
-                  <?php endforeach; ?>
-                </ul>
-              <?php endif; ?>
-            </div>
+
+
+<div class="row g-5">
+  <div class="col-md-6">
+    <div class="card rounded-4 border shadow-sm h-100 overflow-hidden">
+      <div class="card-header bg-white fw-semibold fs-5 px-4 py-3">Tugas Terdekat</div>
+      <div class="card-body p-3">
+        <?php if (count($tugas_terdekat) === 0): ?>
+          <div class="text-secondary text-center py-5">Tidak ada tugas yang belum selesai.</div>
+        <?php else: ?>
+          <div class="d-grid gap-2">
+            <?php foreach ($tugas_terdekat as $t): ?>
+              <div class="border rounded-3 px-3 py-3 d-flex justify-content-between align-items-center gap-3">
+                <div>
+                  <a href="detail_tugas.php?id=<?= (int) $t["id"] ?>" class="fw-semibold fs-5 text-dark text-decoration-none"><?= htmlspecialchars($t["nama_tugas"]) ?></a>
+                  <div class="small text-secondary">
+                    <?= htmlspecialchars($t["matkul"] ?? "-") ?> &middot; <i class="bi bi-calendar-event"></i> <?= tgl($t["deadline"]) ?>
+                  </div>
+                </div>
+                <span class="badge rounded-pill text-bg-<?= $warna_prioritas[$t["prioritas"]] ?? "secondary" ?>"><?= htmlspecialchars($t["prioritas"]) ?></span>
+              </div>
+            <?php endforeach; ?>
           </div>
-        </div>
-    <div class="col-md-6">
-      <div class="card text-center rounded-4 border-secondary shadow-sm h-100 overflow-hidden" style="min-height: 250px;">
-          <div class="card-header border-secondary shadow-sm bg-white fs-5">Jadwal Hari Ini (<?= $hari_ini ?>)</div>
-            <div class="card-body p-0">
-              <?php if (count($jadwal_hari_ini) === 0): ?>
-                <div class="text-secondary py-5">Tidak ada jadwal belajar hari ini (<?= $hari_ini ?>).</div>
-              <?php else: ?>
-                <ul class="list-group list-group-flush text-start">
-                  <?php foreach ($jadwal_hari_ini as $j): ?>
-                    <li class="list-group-item px-4 py-3">
-                      <div class="fw-semibold"><?= htmlspecialchars($j["nama_matkul"] ?? "-") ?></div>
-                      <div class="small text-secondary">
-                        <i class="bi bi-clock"></i> <?= substr($j["jam_mulai"], 0, 5) ?> - <?= substr($j["jam_selesai"], 0, 5) ?>
-                        <?php if (trim((string) $j["topik"]) !== ""): ?>
-                          &middot; <?= htmlspecialchars($j["topik"]) ?>
-                        <?php endif; ?>
-                      </div>
-                    </li>
-                  <?php endforeach; ?>
-                </ul>
-              <?php endif; ?>
-            </div>
-          </div>
-        </div>
+        <?php endif; ?>
+      </div>
+    </div>
   </div>
+  
+  <div class="col-md-6">
+    <div class="card rounded-3 border shadow-sm h-100 overflow-hidden">
+      <div class="card-header bg-white fw-semibold fs-5 px-4 py-3">Jadwal Hari Ini (<?= $hari_ini ?>)</div>
+      <div class="card-body p-3">
+        <?php if (count($jadwal_hari_ini) === 0): ?>
+          <div class="text-secondary text-center py-5">Tidak ada jadwal belajar hari ini (<?= $hari_ini ?>).</div>
+        <?php else: ?>
+          <div class="d-grid gap-2">
+            <?php foreach ($jadwal_hari_ini as $j): ?>
+              <div class="border rounded-3 px-3 py-3 d-flex justify-content-between align-items-center gap-3">
+                <div class="fw-semibold fs-5"><?= htmlspecialchars($j["nama_matkul"] ?? "-") ?></div>
+                <div class="small text-secondary">
+                  <i class="bi bi-clock"></i> <?= substr($j["jam_mulai"], 0, 5) ?> - <?= substr($j["jam_selesai"], 0, 5) ?>
+                </div>
+              </div>
+            <?php endforeach; ?>
+          </div>
+        <?php endif; ?>
+      </div>
+    </div>
+  </div>
+</div>
 </section>
 </main>
   <!-- Bootstrap JS -->

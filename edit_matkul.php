@@ -26,7 +26,7 @@ if (!$m) {
 
   <style>
     * {
-      --sidebar-width: 150px;
+      --sidebar-width: 155px;
       --warna-utama: #0066CC;
     }
 
@@ -69,19 +69,24 @@ if (!$m) {
     <h4 class="text-white py-4 mb-4">TugasKu</h4>
     <ul class="nav flex-column">
       <li class="nav-item">
-        <a class="nav-link" href="Dashboard.php">Beranda</a>
+        <a class="nav-link  text-start px-3 d-flex align-items-center gap-2" href="Dashboard.php" aria-current="page">
+          <i class ="bi bi-house-door-fill"></i>Beranda</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Matkul.php">Mata Kuliah</a>
+        <a class="nav-link active text-start px-3 d-flex align-items-center gap-2" href="Matkul.php">
+          <i class="bi bi-book"></i>Mata Kuliah</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Tugas.php">Tugas</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Tugas.php">
+          <i class="bi bi-check2-square"></i>Tugas</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="Jadwal.php">Jadwal</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="Jadwal.php">
+          <i class="bi bi-calendar3"></i>Jadwal</a>
       </li>
       <li class="nav-item">
-        <a class="nav-link" href="rekap.php">Rekap</a>
+        <a class="nav-link text-start px-3 d-flex align-items-center gap-2" href="rekap.php">
+          <i class="bi bi-bar-chart-line"></i>Rekap</a>
       </li>
     </ul>
   </aside>
@@ -95,8 +100,8 @@ if (!$m) {
   </nav>
 
   <main class="konten">
-    <div class="container-fluid px-5 py-4">
-      <h3 class="mb-4">Edit Mata Kuliah</h3>
+    <div class="row g-4">
+      <h3 class="mb-2">Edit Mata Kuliah</h3>
 
       <div class="form-card">
         <form id="formEdit" action="proses_edit_matkul.php" method="POST">
