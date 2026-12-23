@@ -108,6 +108,11 @@ if (!$m) {
           <input type="hidden" name="id" value="<?= (int) $m['id'] ?>">
 
           <div class="mb-3">
+            <label for="kodeMatkul" class="form-label">Kode Mata Kuliah</label>
+            <input type="text" class="form-control bg-light" id="kodeMatkul" name="kode" value="<?= htmlspecialchars($m['kode']) ?>" readonly tabindex="-1" style="pointer-events: none;">
+          </div>
+
+          <div class="mb-3">
             <label for="namaMatkul" class="form-label">Nama Mata Kuliah</label>
             <input type="text" class="form-control" id="namaMatkul" name="nama_matkul" maxlength="100" value="<?= htmlspecialchars($m['matkul']) ?>" required>
           </div>
@@ -118,8 +123,8 @@ if (!$m) {
           </div>
 
           <div class="modal-footer d-flex gap-3">
-            <a href="Matkul.php" class="btn btn-secondary">Close</a>
-            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a href="Matkul.php" class="btn btn-secondary">Batal</a>
+            <button type="submit" class="btn btn-primary">Simpan</button>
           </div>
         </form>
       </div>

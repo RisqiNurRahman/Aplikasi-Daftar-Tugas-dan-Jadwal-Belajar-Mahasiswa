@@ -4,7 +4,7 @@ include 'koneksi.php';
 $t = []; // form kosong
 
 // Pilihan mata kuliah diambil dari tabel mata_kuliah
-$daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, matkul FROM mata_kuliah ORDER BY matkul"), MYSQLI_ASSOC);
+$daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, kode, matkul FROM mata_kuliah ORDER BY matkul"), MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -114,7 +114,7 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, matkul FROM
             <select class="form-select" id="idMatkul" name="id_matkul" required>
               <option value="">Masukkan Mata Kuliah</option>
               <?php foreach ($daftar_matkul as $mk): ?>
-                <option value="<?= (int) $mk['id'] ?>"<?= (int) ($t['id_matkul'] ?? 0) === (int) $mk['id'] ? ' selected' : '' ?>><?= htmlspecialchars($mk['matkul']) ?></option>
+                <option value="<?= (int) $mk['id'] ?>"<?= (int) ($t['id_matkul'] ?? 0) === (int) $mk['id'] ? ' selected' : '' ?>><?= htmlspecialchars($mk["kode"]) ?> - <?= htmlspecialchars($mk['matkul']) ?></option>
               <?php endforeach; ?>
             </select>
           </div>

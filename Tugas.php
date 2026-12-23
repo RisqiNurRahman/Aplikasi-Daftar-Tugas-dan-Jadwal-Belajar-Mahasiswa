@@ -13,13 +13,13 @@ $warna_status = ["Belum dikerjakan" => "warning", "Sedang dikerjakan" => "primar
 
 // Daftar tugas beserta nama mata kuliahnya (yang Selesai ditaruh paling bawah)
 $data = mysqli_fetch_all(mysqli_query($koneksi,
-    "SELECT t.id, t.nama_tugas, t.id_matkul, t.deadline, t.prioritas, t.status, m.matkul
+    "SELECT t.id, t.nama_tugas, t.id_matkul, t.deadline, t.prioritas, t.status, m.matkul, m.kode
      FROM tugas t LEFT JOIN mata_kuliah m ON m.id = t.id_matkul
      ORDER BY (t.status = 'Selesai') ASC, t.deadline ASC"), MYSQLI_ASSOC);
 
 // Pilihan filter mata kuliah diambil dari tabel mata_kuliah (otomatis ikut bertambah)
 $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi,
-    "SELECT id, matkul FROM mata_kuliah ORDER BY matkul"), MYSQLI_ASSOC);
+    "SELECT id,kode, matkul FROM mata_kuliah ORDER BY matkul"), MYSQLI_ASSOC);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -136,7 +136,7 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi,
         <ul class="dropdown-menu w-100">
           <li><a class="dropdown-item active" href="#" data-value="">Semua Mata Kuliah</a></li>
           <?php foreach ($daftar_matkul as $mk): ?>
-            <li><a class="dropdown-item" href="#" data-value="<?= (int) $mk["id"] ?>"><?= htmlspecialchars($mk["matkul"]) ?></a></li>
+            <li><a class="dropdown-item" href="#" data-value="<?= (int) $mk["id"] ?>"><?= htmlspecialchars($mk["kode"]) ?> - <?= htmlspecialchars($mk["matkul"]) ?></a></li>
           <?php endforeach; ?>
         </ul>
       </div>
@@ -184,7 +184,7 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi,
               <h4 class="fw-bold fs-4 mb-2"><?= htmlspecialchars($t["nama_tugas"]) ?></h4>
 
               <div class="d-flex flex-wrap gap-4 text-secondary">
-                <span><i class="bi bi-book me-2"></i><?= htmlspecialchars($t["matkul"] ?? "-") ?></span>
+                <span><i class="bi bi-book me-2"></i><?= htmlspecialchars($t["kode"] ?? "-") ?> - <?= htmlspecialchars($t["matkul"] ?? "-") ?></span>
                 <span><i class="bi bi-calendar-event me-2"></i><?= tgl($t["deadline"]) ?></span>
               </div>
 
