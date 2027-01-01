@@ -61,11 +61,13 @@ if (!mysqli_fetch_assoc(mysqli_stmt_get_result($cek))) {
     gagal('Mata kuliah tidak ditemukan');
 }
 
-// Tanda ? diisi terpisah supaya aman dari SQL injection
-$stmt  = mysqli_prepare($koneksi, "UPDATE tugas SET nama_tugas = ?, id_matkul = ?, deskripsi = ?, tanggal_diberikan = ?, deadline = ?, prioritas = ?, status = ? WHERE id = ?");
+
+$stmt  = mysqli_prepare($koneksi, "UPDATE tugas SET nama_tugas = ?, id_matkul = ?, 
+            deskripsi = ?, tanggal_diberikan = ?, deadline = ?, prioritas = ?, status = ? WHERE id = ?");
 $input = false;
 if ($stmt) {
-    mysqli_stmt_bind_param($stmt, 'sisssssi', $nama_tugas, $id_matkul, $deskripsi, $tanggal_diberikan, $deadline, $prioritas, $status, $id);
+    mysqli_stmt_bind_param($stmt, 'sisssssi', $nama_tugas, $id_matkul, $deskripsi,
+                         $tanggal_diberikan, $deadline, $prioritas, $status, $id);
     $input = mysqli_stmt_execute($stmt);
 }
 

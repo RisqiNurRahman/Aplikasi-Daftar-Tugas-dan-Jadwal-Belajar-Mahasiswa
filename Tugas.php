@@ -1,23 +1,21 @@
 <?php
 include 'koneksi.php';
 
-// Ubah 2026-10-10 menjadi "10 Okt 2026"
 function tgl($d) {
     $t = strtotime($d);
     return $t ? date("d/m/Y", $t) : "-";
 }
 
-// Warna card dan badge sesuai prioritas / status
 $warna_prioritas = ["Tinggi" => "danger", "Sedang" => "warning", "Rendah" => "success"];
 $warna_status = ["Belum dikerjakan" => "warning", "Sedang dikerjakan" => "primary", "Selesai" => "success"];
 
-// Daftar tugas beserta nama mata kuliahnya (yang Selesai ditaruh paling bawah)
+// Daftar tugas 
 $data = mysqli_fetch_all(mysqli_query($koneksi,
     "SELECT t.id, t.nama_tugas, t.id_matkul, t.deadline, t.prioritas, t.status, m.matkul, m.kode
      FROM tugas t LEFT JOIN mata_kuliah m ON m.id = t.id_matkul
      ORDER BY (t.status = 'Selesai') ASC, t.deadline ASC"), MYSQLI_ASSOC);
 
-// Pilihan filter mata kuliah diambil dari tabel mata_kuliah (otomatis ikut bertambah)
+// Pilihan filter mata kuliah 
 $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi,
     "SELECT id,kode, matkul FROM mata_kuliah ORDER BY matkul"), MYSQLI_ASSOC);
 ?>
@@ -266,6 +264,7 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi,
       terapkan();
     });
 
+    
     // Dropdown filter
     document.querySelectorAll('.dropdown[data-filter]').forEach(function (dd) {
       dd.querySelectorAll('.dropdown-item').forEach(function (item) {

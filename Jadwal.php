@@ -1,11 +1,10 @@
 <?php
 include 'koneksi.php';
 
-// Pencarian nama matkul atau topik (form di bawah memakai method GET)
+// Pencarian nama matkul atau topik 
 $cari = trim($_GET["cari"] ?? "");
 $kata = "%" . addcslashes($cari, "%_\\") . "%";
 
-// JOIN dipakai untuk mengambil nama matkul berdasarkan id_matkul
 $stmt = mysqli_prepare($koneksi, "SELECT j.id, j.hari, j.jam_mulai, j.jam_selesai, j.topik, m.matkul AS nama_matkul
     FROM jadwal j
     LEFT JOIN mata_kuliah m ON m.id = j.id_matkul

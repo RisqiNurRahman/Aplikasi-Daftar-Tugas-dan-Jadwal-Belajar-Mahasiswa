@@ -35,8 +35,8 @@ if ($selesai <= $mulai) {
 
 $topik = $topik === '' ? null : $topik;
 
-// Tanda ? diisi terpisah supaya aman dari SQL injection
-$stmt  = mysqli_prepare($koneksi, "INSERT INTO jadwal (hari, jam_mulai, jam_selesai, id_matkul, topik) VALUES (?, ?, ?, ?, ?)");
+$stmt  = mysqli_prepare($koneksi, "INSERT INTO jadwal (hari, jam_mulai, jam_selesai,
+                                     id_matkul, topik) VALUES (?, ?, ?, ?, ?)");
 $input = false;
 if ($stmt) {
     mysqli_stmt_bind_param($stmt, 'sssis', $hari, $mulai, $selesai, $id_matkul, $topik);

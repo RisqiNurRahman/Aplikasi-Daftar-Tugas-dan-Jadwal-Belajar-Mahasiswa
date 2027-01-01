@@ -127,11 +127,11 @@ $data = mysqli_fetch_all(mysqli_query($koneksi,
 
           <?php foreach ($data as $i => $r): ?>
             <tr>
-              <td><?= $i + 1 ?></td>
+              <td class="py-3"><?= $i + 1 ?></td>
               <td class="text-start ps-4"><?= htmlspecialchars($r["matkul"]) ?></td>
-              <td><?= (int) $r["total"] ?></td>
-              <td><?= (int) $r["selesai"] ?></td>
-              <td><?= (int) $r["belum"] ?></td>
+              <td class="py-3"><?= (int) $r["total"] ?></td>
+              <td class="py-3"><?= (int) $r["selesai"] ?></td>
+              <td class="py-3"><?= (int) $r["belum"] ?></td>
             </tr>
           <?php endforeach; ?>
         </tbody>

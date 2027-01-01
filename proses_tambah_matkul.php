@@ -2,13 +2,10 @@
 <?php
 include 'koneksi.php';
 
-// Halaman ini hanya boleh diakses lewat form (POST)
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     header('Location: tambah_matkul.php');
     exit;
 }
-
-// Supaya query yang gagal mengembalikan false, sehingga blok else bisa jalan
 mysqli_report(MYSQLI_REPORT_OFF);
 
 $kode   = trim($_POST['kode'] ?? '');
@@ -23,7 +20,6 @@ if ($kode === '' || $matkul === '' || $dosen === '') {
     exit;
 }
 
-// Tanda ? diisi terpisah supaya aman dari SQL injection
 $stmt  = mysqli_prepare($koneksi, "INSERT INTO mata_kuliah (kode, matkul, dosen) VALUES (?, ?, ?)");
 $input = false;
 if ($stmt) {

@@ -1,11 +1,12 @@
 <?php
 include 'koneksi.php';
 
-// Pencarian nama matkul (form di bawah memakai method GET)
+// Pencarian nama matkul
 $cari = trim($_GET["cari"] ?? "");
 $kata = "%" . addcslashes($cari, "%_\\") . "%";
 
-$stmt = mysqli_prepare($koneksi, "SELECT id, kode, matkul AS nama_matkul, dosen AS nama_dosen FROM mata_kuliah WHERE matkul LIKE ?");
+$stmt = mysqli_prepare($koneksi, "SELECT id, kode, matkul AS nama_matkul, 
+                        dosen AS nama_dosen FROM mata_kuliah WHERE matkul LIKE ?");
 mysqli_stmt_bind_param($stmt, "s", $kata);
 mysqli_stmt_execute($stmt);
 $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);

@@ -61,10 +61,13 @@ if (!mysqli_fetch_assoc(mysqli_stmt_get_result($cek))) {
 }
 
 // Tanda ? diisi terpisah supaya aman dari SQL injection
-$stmt  = mysqli_prepare($koneksi, "INSERT INTO tugas (nama_tugas, id_matkul, deskripsi, tanggal_diberikan, deadline, prioritas, status) VALUES (?, ?, ?, ?, ?, ?, ?)");
+$stmt  = mysqli_prepare($koneksi, "INSERT INTO tugas (nama_tugas, id_matkul, 
+                    deskripsi, tanggal_diberikan, deadline, prioritas, status) 
+                    VALUES (?, ?, ?, ?, ?, ?, ?)");
 $input = false;
 if ($stmt) {
-    mysqli_stmt_bind_param($stmt, 'sisssss', $nama_tugas, $id_matkul, $deskripsi, $tanggal_diberikan, $deadline, $prioritas, $status);
+    mysqli_stmt_bind_param($stmt, 'sisssss', $nama_tugas, $id_matkul, $deskripsi,
+                             $tanggal_diberikan, $deadline, $prioritas, $status);
     $input = mysqli_stmt_execute($stmt);
 }
 

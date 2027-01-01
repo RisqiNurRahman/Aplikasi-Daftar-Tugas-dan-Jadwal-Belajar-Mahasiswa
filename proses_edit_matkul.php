@@ -23,7 +23,6 @@ if ($kode === '' || $nama_matkul === '' || $nama_dosen === '') {
     exit;
 }
 
-// Tanda ? diisi terpisah supaya aman dari SQL injection
 $stmt  = mysqli_prepare($koneksi, "UPDATE mata_kuliah SET kode = ?, matkul = ?, dosen = ? WHERE id = ?");
 $input = false;
 if ($stmt) {

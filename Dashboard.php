@@ -4,14 +4,15 @@ include 'koneksi.php';
 // Zona waktu WIB supaya "hari ini" sesuai jam lokal
 date_default_timezone_set("Asia/Jakarta");
 
-// Ubah 2026-10-10 menjadi "10/10/2026"
+
 function tgl($d)
 {
   $t = strtotime($d);
   return $t ? date("d/m/Y", $t) : "-";
 }
 $hari_nav = ["Minggu", "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu"];
-$bulan_nav = [1 => "Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
+$bulan_nav = [1 => "Januari", "Februari", "Maret", "April", "Mei", "Juni",
+             "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
 $waktu_nav = new DateTime("now", new DateTimeZone("Asia/Jakarta"));
 $tgl_navbar = $hari_nav[(int) $waktu_nav->format("w")] . ", "
   . $waktu_nav->format("j") . " "
@@ -20,7 +21,7 @@ $tgl_navbar = $hari_nav[(int) $waktu_nav->format("w")] . ", "
 
 $warna_prioritas = ["Tinggi" => "danger", "Sedang" => "warning", "Rendah" => "success"];
 
-// Jumlah tugas (hitungan "belum selesai" sama seperti di halaman Rekap: status selain Selesai)
+// Jumlah tugas
 $ringkas = mysqli_fetch_assoc(mysqli_query(
   $koneksi,
   "SELECT COUNT(*) AS total,
@@ -39,7 +40,7 @@ $tugas_terdekat = mysqli_fetch_all(mysqli_query(
      LIMIT 5"
 ), MYSQLI_ASSOC);
 
-// Jadwal hari ini (nama hari disamakan dengan isi kolom jadwal.hari)
+// Jadwal hari ini
 $nama_hari = [1 => "Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"];
 $hari_ini = $nama_hari[(int) date("N")];
 
