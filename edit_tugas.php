@@ -134,11 +134,11 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id,kode, matkul
 
         <div class="col-md-3">
           <label for="tanggalTambah" class="form-label fw-semibold">Tanggal Diberikan</label>
-          <input type="date" class="form-control" id="tanggalTambah" name="tanggal_diberikan" value="<?= htmlspecialchars($t['tanggal_diberikan']) ?>" required>
+          <input type="date" class="form-control" id="tanggalTambah" name="tanggal_diberikan" min="2020-01-01" max="2100-12-31" value="<?= htmlspecialchars($t['tanggal_diberikan']) ?>" required>
         </div>
         <div class="col-md-3">
           <label for="deadline" class="form-label fw-semibold">Deadline</label>
-          <input type="date" class="form-control" id="deadline" name="deadline" value="<?= htmlspecialchars($t['deadline']) ?>" required>
+          <input type="date" class="form-control" id="deadline" name="deadline" min="2020-01-01" max="2100-12-31" value="<?= htmlspecialchars($t['deadline']) ?>" required>
         </div>
 
         <div class="col-md-3">
@@ -173,5 +173,16 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id,kode, matkul
 
   <!-- Bootstrap JS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+  const diberikan = document.querySelector('[name="tanggal_diberikan"]');
+  const deadline  = document.querySelector('[name="deadline"]');
+
+  diberikan.form.addEventListener('submit', function (e) {
+    if (diberikan.value && deadline.value && diberikan.value > deadline.value) {
+      e.preventDefault();
+      alert('Tanggal diberikan tidak boleh setelah deadline!');
+    }
+  });
+</script>
 </body>
 </html>

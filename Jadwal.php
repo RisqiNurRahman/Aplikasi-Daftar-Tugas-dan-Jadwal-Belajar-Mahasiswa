@@ -8,9 +8,9 @@ $kata = "%" . addcslashes($cari, "%_\\") . "%";
 $stmt = mysqli_prepare($koneksi, "SELECT j.id, j.hari, j.jam_mulai, j.jam_selesai, j.topik, m.matkul AS nama_matkul
     FROM jadwal j
     LEFT JOIN mata_kuliah m ON m.id = j.id_matkul
-    WHERE COALESCE(m.matkul, '') LIKE ? OR COALESCE(j.topik, '') LIKE ?
+    WHERE j.hari LIKE ? or COALESCE(m.matkul, '') LIKE ? OR COALESCE(j.topik, '') LIKE ?
     ORDER BY FIELD(j.hari, 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'), j.jam_mulai ASC");
-mysqli_stmt_bind_param($stmt, "ss", $kata, $kata);
+mysqli_stmt_bind_param($stmt, "sss", $kata, $kata, $kata);
 mysqli_stmt_execute($stmt);
 $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 ?>
@@ -131,9 +131,11 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
         </thead>
         <tbody>
           <?php if (count($data) === 0): ?>
-            <tr>
-              <td colspan="5">Belum ada data jadwal.</td>
-            </tr>
+                <tr>
+                  <td colspan="5" class="py-3 text-muted">
+                    <?= $cari !== "" ? "Data tidak ditemukan." : "Belum ada data jadwal" ?>
+                  </td>
+                </tr>
           <?php else: ?>
             <?php foreach ($data as $j): ?>
               <tr>

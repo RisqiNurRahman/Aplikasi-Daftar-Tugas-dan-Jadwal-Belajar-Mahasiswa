@@ -128,12 +128,12 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, kode, matku
         <div class="row g-3 mb-4">
           <div class="col-md-6 col-lg-3">
             <label for="tanggalDiberikan" class="form-label">Tanggal Diberikan</label>
-            <input type="date" class="form-control" id="tanggalDiberikan" name="tanggal_diberikan" value="<?= htmlspecialchars($t['tanggal_diberikan'] ?? '') ?>" required>
+            <input type="date" class="form-control" id="tanggalDiberikan" name="tanggal_diberikan" min="2020-01-01" max="2100-12-31" value="<?= htmlspecialchars($t['tanggal_diberikan'] ?? '') ?>" required>
           </div>
 
           <div class="col-md-6 col-lg-3">
             <label for="deadline" class="form-label">Deadline</label>
-            <input type="date" class="form-control" id="deadline" name="deadline" value="<?= htmlspecialchars($t['deadline'] ?? '') ?>" required>
+            <input type="date" class="form-control" id="deadline" name="deadline" min="2020-01-01" max="2100-12-31" value="<?= htmlspecialchars($t['deadline'] ?? '') ?>" required>
           </div>
 
           <div class="col-md-6 col-lg-3">
@@ -166,5 +166,17 @@ $daftar_matkul = mysqli_fetch_all(mysqli_query($koneksi, "SELECT id, kode, matku
   </main>
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const diberikan = document.getElementById('tanggalDiberikan');
+    const deadline  = document.getElementById('deadline');
+
+    diberikan.form.addEventListener('submit', function (e) {
+      if (diberikan.value && deadline.value && diberikan.value > deadline.value) {
+        e.preventDefault();
+        alert('Tanggal diberikan tidak boleh setelah deadline!');
+        deadline.focus();
+      }
+    });
+  </script>
 </body>
 </html>

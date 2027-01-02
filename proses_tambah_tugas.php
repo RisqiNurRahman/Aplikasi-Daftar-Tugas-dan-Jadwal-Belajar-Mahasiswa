@@ -27,7 +27,11 @@ function tanggal_valid($t) {
     $d = DateTime::createFromFormat('Y-m-d', $t);
     return $d && $d->format('Y-m-d') === $t;
 }
-
+foreach ([$tanggal_diberikan, $deadline] as $tgl) {
+    if ($tgl < '2020-01-01' || $tgl > '2100-12-31') {
+        gagal('Tahun harus antara 2020 dan 2100');
+    }
+}
 function gagal($pesan) {
     echo "<script>
         alert('$pesan');

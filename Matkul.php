@@ -6,8 +6,8 @@ $cari = trim($_GET["cari"] ?? "");
 $kata = "%" . addcslashes($cari, "%_\\") . "%";
 
 $stmt = mysqli_prepare($koneksi, "SELECT id, kode, matkul AS nama_matkul, 
-                        dosen AS nama_dosen FROM mata_kuliah WHERE matkul LIKE ?");
-mysqli_stmt_bind_param($stmt, "s", $kata);
+                        dosen AS nama_dosen FROM mata_kuliah WHERE kode LIKE ? or matkul LIKE ?");
+mysqli_stmt_bind_param($stmt, "ss", $kata, $kata);
 mysqli_stmt_execute($stmt);
 $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
 ?>
@@ -109,7 +109,7 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
     </div>
 
     <form class="d-flex mt-3 mb-4" role="search" method="GET" action="Matkul.php" style="max-width: 900px;">
-      <input class="form-control me-2" type="search" name="cari" value="<?= htmlspecialchars($cari) ?>" placeholder="Cari nama Matkul..." aria-label="Cari matkul">
+      <input class="form-control me-2" type="search" name="cari" value="<?= htmlspecialchars($cari) ?>" placeholder="Cari kode atau nama Matkul..." aria-label="Cari matkul">
       <button class="btn btn-primary" type="submit" aria-label="Cari">
         <i class="bi bi-search"></i>
       </button>
@@ -127,11 +127,13 @@ $data = mysqli_fetch_all(mysqli_stmt_get_result($stmt), MYSQLI_ASSOC);
             </tr>
           </thead>
           <tbody>
-            <?php if (count($data) === 0): ?>
-              <tr>
-                <td colspan="5">Belum ada data mata kuliah.</td>
-              </tr>
-            <?php else: ?>
+              <?php if (count($data) === 0): ?>
+                <tr>
+                  <td colspan="5" class="py-3 text-muted">
+                    <?= $cari !== "" ? "Data tidak ditemukan." : "Belum ada data mata kuliah." ?>
+                  </td>
+                </tr>
+              <?php else: ?>
               <?php $no = 1; foreach ($data as $m): ?>
                 <tr>
                   <td class="py-3"><?= $no++ ?></td>
